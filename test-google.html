@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Auth Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f0f0f0;
+      margin: 0;
+    }
+    h2 { color: #333; }
+    #token-box {
+      margin-top: 20px;
+      background: #fff;
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      word-break: break-all;
+      display: none;
+    }
+    #token-box h4 { color: #333; margin-bottom: 10px; }
+    #token-text { font-size: 12px; color: #555; }
+    #copy-btn {
+      margin-top: 12px;
+      background: #333;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    #copy-btn:hover { background: #555; }
+    #success-msg {
+      color: green;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔐 Google Login Test</h2>
+  <p>Click below to login with Google and get your ID token</p>
+
+  <!-- Google Sign In Button -->
+  <div id="g_id_onload"
+    data-client_id="504141273799-ghgu6iapojgqqutkcr8rf79mr22t29h.apps.googleusercontent.com"
+    data-callback="handleCredentialResponse"
+    data-auto_prompt="false">
+  </div>
+
+  <div class="g_id_signin"
+    data-type="standard"
+    data-size="large"
+    data-theme="outline"
+    data-text="sign_in_with"
+    data-shape="rectangular"
+    data-logo_alignment="left">
+  </div>
+
+  <!-- Token Display Box -->
+  <div id="token-box">
+    <h4>✅ Google ID Token — Copy & Paste in Postman</h4>
+    <div id="token-text"></div>
+    <button id="copy-btn" onclick="copyToken()">📋 Copy Token</button>
+    <div id="success-msg">✅ Copied!</div>
+  </div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      const token = response.credential;
+
+      // Show token on page
+      document.getElementById('token-box').style.display = 'block';
+      document.getElementById('token-text').innerText = token;
+
+      // Also log to console
+      console.log('🔑 ID Token:', token);
+    }
+
+    function copyToken() {
+      const token = document.getElementById('token-text').innerText;
+      navigator.clipboard.writeText(token).then(() => {
+        document.getElementById('success-msg').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('success-msg').style.display = 'none';
+        }, 2000);
+      });
+    }
+  </script>
+
+  <!-- Google GSI Script -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+</body>
+</html>
+```
+
+---
+
